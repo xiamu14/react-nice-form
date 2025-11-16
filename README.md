@@ -234,3 +234,41 @@ const { form } = useForm({
 
 - [ ] 联动多个输入输出组件
 - [ ] reset 可以自由设置恢复到 initialValues 还是 defaultValues; 清除校验状态（理论上不触发校验，提供开关）
+
+## 更新版本
+
+```tsx
+import { createForm, FormItemProps, FormContext } from "react-form-better";
+import {type} from 'arktype';
+
+const Inputs = type({
+  name: "string",
+});
+
+type InputsType = typeof Inputs.infer;
+
+const { Form, Field, useForm } = createForm<InputsType>();
+
+function Input(props: FormItemProps<string>, context: FormContext) {}
+
+function Main() {
+  const { form } = useForm();
+
+  const handleSubmit = () => {
+    const {values, errors} = form.submit(); // from.validate()
+    // 触发校验更新
+    if (errors.isEmpty) {
+      console.log(values);
+    }
+  };
+
+  return (
+    <Form form={form} >
+      <Field key="name" rule={{ maxLength: 3, required: "" }}>
+        <Input></Input>
+      </Field>
+    </Form>
+    <Button onClick={handleSubmit}></Button>
+  );
+}
+```
